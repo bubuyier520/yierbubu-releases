@@ -1,14 +1,16 @@
-# 一二与布布 v127 离线安装版
+# 一二与布布 v128 离线安装版
 
-[下载 Windows x64 安装包（103.84 MB）](https://github.com/bubuyier520/yierbubu-releases/releases/download/v127/YierBubu-Setup-v127-Windows-x64-Offline.exe) · [发布页](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v127)
+[下载 Windows x64 安装包（103.83 MB）](https://github.com/bubuyier520/yierbubu-releases/releases/download/v128/YierBubu-Setup-v128-Windows-x64-Offline.exe) · [发布页](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v128)
 
 适用于 Windows 10/11 x64。安装包已内置 .NET 8 桌面运行时，下载完成后可离线安装。
+
+桌宠支持官网的强制升级规则。如果版本低于官网设定的最低可用版本，会显示升级提示。官网不可达、超时或返回异常时，桌宠照常运行。
 
 ## 豆包一句话安装
 
 在豆包工作选择「本地电脑」，发送这句话。
 
-> 请在我的 Windows 电脑上执行 https://github.com/bubuyier520/yierbubu-releases/blob/v127/README.md 里的 PowerShell 命令，下载、校验并安装一二与布布 v127，下载中断就重跑原命令续传，安装完成后告诉我结果。
+> 请在我的 Windows 电脑上执行 https://github.com/bubuyier520/yierbubu-releases/blob/v128/README.md 里的 PowerShell 命令，下载、校验并安装一二与布布 v128，下载中断就重跑原命令续传，安装完成后告诉我结果。
 
 ## PowerShell 下载并安装
 
@@ -18,11 +20,11 @@
 & {
     $ErrorActionPreference = 'Stop'
     $PSNativeCommandUseErrorActionPreference = $false
-    $url = 'https://github.com/bubuyier520/yierbubu-releases/releases/download/v127/YierBubu-Setup-v127-Windows-x64-Offline.exe'
-    $file = Join-Path $env:USERPROFILE 'Downloads\YierBubu-Setup-v127-Windows-x64-Offline.exe'
+    $url = 'https://github.com/bubuyier520/yierbubu-releases/releases/download/v128/YierBubu-Setup-v128-Windows-x64-Offline.exe'
+    $file = Join-Path $env:USERPROFILE 'Downloads\YierBubu-Setup-v128-Windows-x64-Offline.exe'
     $partial = "$file.part"
-    $size = 103844734
-    $sha256 = 'a42e7ff58e89e58e01c7ba235f27ca4d1c322b0ed576228e51d722edeb90fe02'
+    $size = 103833474
+    $sha256 = 'd4a4ca2582439acc544c4f739fc37f7e267462c47b77912ddf45237b057c0cf0'
 
     $verified = (Test-Path -LiteralPath $file -PathType Leaf) -and
         ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -eq $sha256)
@@ -59,8 +61,8 @@
     if ($setup.ExitCode -ne 0) {
         throw "安装未完成，退出码 $($setup.ExitCode)。"
     }
-    "一二与布布 v127 安装完成。安装包位于 $file"
+    "一二与布布 v128 安装完成。安装包位于 $file"
 }
 ```
 
-手动安装也可以直接双击上述 EXE。[v126 下载与安装说明](https://github.com/bubuyier520/yierbubu-releases/blob/v126/README.md)
+手动安装也可以直接双击上述 EXE。[v127 下载与安装说明](https://github.com/bubuyier520/yierbubu-releases/blob/v127/README.md)
