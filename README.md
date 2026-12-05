@@ -1,48 +1,66 @@
-# 一二与布布 v126
+# 一二与布布 v127 离线安装版
 
-[直接下载安装包（64.94 MB）](https://github.com/bubuyier520/yierbubu-releases/releases/download/v126/YierBubu-Setup-v126-Windows-x64.exe) · [发布页](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v126)
+[下载 Windows x64 安装包（103.84 MB）](https://github.com/bubuyier520/yierbubu-releases/releases/download/v127/YierBubu-Setup-v127-Windows-x64-Offline.exe) · [发布页](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v127)
 
-## 豆包一句话下载
+适用于 Windows 10/11 x64。安装包已内置 .NET 8 桌面运行时，下载完成后可离线安装。
 
-在豆包工作选择「本地电脑」，发这句话。
+## 豆包一句话安装
 
-> 请按 https://github.com/bubuyier520/yierbubu-releases 的命令下载并校验一二与布布 v126，完成后告诉我保存路径。
+在豆包工作选择「本地电脑」，发送这句话。
 
-## PowerShell 下载
+> 请在我的 Windows 电脑上执行 https://github.com/bubuyier520/yierbubu-releases/blob/v127/README.md 里的 PowerShell 命令，下载、校验并安装一二与布布 v127，下载中断就重跑原命令续传，安装完成后告诉我结果。
 
-复制整段执行。文件保存在当前用户的 `Downloads` 文件夹。网络中断时，重跑同一段即可续传。
+## PowerShell 下载并安装
+
+复制整段到 PowerShell 执行。中断时会保留 `Downloads` 里的 `.part` 文件，在同一台电脑和 Windows 账号下重跑原命令即可续传。校验通过后会安装到当前用户，完成后可从桌面或开始菜单打开。升级前请先退出旧版。
 
 ```powershell
 & {
     $ErrorActionPreference = 'Stop'
-    $file = Join-Path $env:USERPROFILE 'Downloads\YierBubu-Setup-v126-Windows-x64.exe'
-    $part = "$file.part"
-    $size = 64940080
-    $sha256 = 'edbe5cdda55ef13f7a484b410dd99bfc2964da0995ab75a8f0c8a26d0f631f04'
+    $PSNativeCommandUseErrorActionPreference = $false
+    $url = 'https://github.com/bubuyier520/yierbubu-releases/releases/download/v127/YierBubu-Setup-v127-Windows-x64-Offline.exe'
+    $file = Join-Path $env:USERPROFILE 'Downloads\YierBubu-Setup-v127-Windows-x64-Offline.exe'
+    $partial = "$file.part"
+    $size = 103844734
+    $sha256 = 'a42e7ff58e89e58e01c7ba235f27ca4d1c322b0ed576228e51d722edeb90fe02'
 
-    if ((Test-Path -LiteralPath $file) -and (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -eq $sha256) {
-        $file
-        return
+    $verified = (Test-Path -LiteralPath $file -PathType Leaf) -and
+        ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -eq $sha256)
+
+    if (!$verified) {
+        $downloaded = 0
+        if (Test-Path -LiteralPath $partial -PathType Leaf) {
+            $downloaded = (Get-Item -LiteralPath $partial).Length
+            if ($downloaded -gt $size) {
+                Remove-Item -LiteralPath $partial
+                $downloaded = 0
+            }
+        }
+
+        for ($attempt = 1; $attempt -le 3 -and $downloaded -lt $size; $attempt++) {
+            curl.exe --fail --location --continue-at - --connect-timeout 20 --speed-limit 1024 --speed-time 45 --create-dirs --output $partial $url
+            if (Test-Path -LiteralPath $partial -PathType Leaf) {
+                $downloaded = (Get-Item -LiteralPath $partial).Length
+            }
+        }
+
+        if ($downloaded -lt $size) {
+            throw "下载中断，已保存 $downloaded 字节。请重跑同一段命令续传。"
+        }
+        if ($downloaded -ne $size -or (Get-FileHash -LiteralPath $partial -Algorithm SHA256).Hash -ne $sha256) {
+            Remove-Item -LiteralPath $partial
+            throw '安装包校验失败，请重跑同一段命令重新下载。'
+        }
+
+        Move-Item -LiteralPath $partial -Destination $file -Force
     }
 
-    $downloaded = 0
-    if (Test-Path -LiteralPath $part) { $downloaded = (Get-Item -LiteralPath $part).Length }
-    if ($downloaded -gt $size) { Remove-Item -LiteralPath $part; $downloaded = 0 }
-    if ($downloaded -ne $size) {
-        $url = 'https://github.com/bubuyier520/yierbubu-releases/releases/download/v126/YierBubu-Setup-v126-Windows-x64.exe'
-        curl.exe --fail --location --continue-at - --connect-timeout 20 --create-dirs --output $part $url
-        if ($LASTEXITCODE -ne 0) { throw '下载中断，重新执行同一段命令可续传。' }
+    $setup = Start-Process -FilePath $file -ArgumentList '/SP-','/SILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
+    if ($setup.ExitCode -ne 0) {
+        throw "安装未完成，退出码 $($setup.ExitCode)。"
     }
-
-    if ((Get-FileHash -LiteralPath $part -Algorithm SHA256).Hash -ne $sha256) {
-        Remove-Item -LiteralPath $part
-        throw 'SHA-256 校验失败，请重新下载。'
-    }
-    Move-Item -LiteralPath $part -Destination $file -Force
-    $file
+    "一二与布布 v127 安装完成。安装包位于 $file"
 }
 ```
 
-## 安装
-
-适用于 Windows 10/11 x64，运行前需要 [Microsoft .NET 8 桌面运行时（x64）](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-desktop-8.0.34-windows-x64-installer)。新电脑可以先安装运行时，再双击已校验的 EXE。升级前先退出旧版，安装后从桌面或开始菜单打开。 [.NET 8 支持状态](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
+手动安装也可以直接双击上述 EXE。[v126 下载与安装说明](https://github.com/bubuyier520/yierbubu-releases/blob/v126/README.md)
