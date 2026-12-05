@@ -1,58 +1,48 @@
-# 一二与布布
+# 一二与布布 v126
 
-[下载 v125 安装包](https://github.com/bubuyier520/yierbubu-releases/releases/download/v125/YierBubu-Setup-v125-Windows-x64.exe) · [发布说明](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v125)
+[直接下载安装包（64.94 MB）](https://github.com/bubuyier520/yierbubu-releases/releases/download/v126/YierBubu-Setup-v126-Windows-x64.exe) · [发布页](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v126)
 
-适用于 Windows 10/11 x64，内含 .NET 运行时。升级前先退出旧版。安装完成后可从桌面或开始菜单启动。
+## 豆包一句话下载
 
-## 一句话安装
+在豆包工作选择「本地电脑」，发这句话。
 
-把这句话发给豆包工作的「本地电脑」或能在目标电脑上运行 PowerShell 的 AI。
+> 请按 https://github.com/bubuyier520/yierbubu-releases 的命令下载并校验一二与布布 v126，完成后告诉我保存路径。
 
-> 请按 https://github.com/bubuyier520/yierbubu-releases 的说明安装一二与布布。
+## PowerShell 下载
 
-## PowerShell 安装
-
-复制执行整段命令。它会校验 SHA-256，静默安装到当前用户并验证结果。
+复制整段执行。文件保存在当前用户的 `Downloads` 文件夹。网络中断时，重跑同一段即可续传。
 
 ```powershell
 & {
     $ErrorActionPreference = 'Stop'
-    $ProgressPreference = 'SilentlyContinue'
-    $asset = 'YierBubu-Setup-v125-Windows-x64.exe'
-    $url = "https://github.com/bubuyier520/yierbubu-releases/releases/download/v125/$asset"
-    $hash = 'b484a2817d6062f63912841c59b0a7411fe00fda4e56e5595a2cb47412800215'
-    $tempDir = Join-Path ([IO.Path]::GetTempPath()) ('YierBubu-' + [guid]::NewGuid().ToString('N'))
-    New-Item -ItemType Directory -Path $tempDir | Out-Null
-    $installer = Join-Path $tempDir $asset
-    $log = Join-Path $tempDir 'install.log'
+    $file = Join-Path $env:USERPROFILE 'Downloads\YierBubu-Setup-v126-Windows-x64.exe'
+    $part = "$file.part"
+    $size = 64940080
+    $sha256 = 'edbe5cdda55ef13f7a484b410dd99bfc2964da0995ab75a8f0c8a26d0f631f04'
 
-    try {
-        Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $installer
-        if ((Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash -ne $hash) {
-            throw '安装包 SHA-256 校验失败。'
-        }
-        $argsForSetup = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /NOCLOSEAPPLICATIONS /LOG="' + $log + '"'
-        $setup = Start-Process -FilePath $installer -ArgumentList $argsForSetup -Wait -PassThru
-        if ($setup.ExitCode -ne 0) {
-            throw "安装失败（退出码 $($setup.ExitCode)）。日志位于 $log"
-        }
-        $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\YierBubu.Desktop.Offline_is1'
-        $installed = Get-ItemProperty -LiteralPath $key -ErrorAction SilentlyContinue
-        if ($installed.DisplayVersion -ne '125.0' -or -not $installed.InstallLocation) {
-            throw "无法确认 v125 的安装记录。日志位于 $log"
-        }
-        $app = Join-Path $installed.InstallLocation '一二与布布.exe'
-        if (-not (Test-Path -LiteralPath $app -PathType Leaf)) {
-            throw "找不到已安装的程序。日志位于 $log"
-        }
-        "已安装一二与布布 v125。启动文件位于 $app"
+    if ((Test-Path -LiteralPath $file) -and (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -eq $sha256) {
+        $file
+        return
     }
-    finally {
-        if (Test-Path -LiteralPath $installer -PathType Leaf) {
-            Remove-Item -LiteralPath $installer -ErrorAction SilentlyContinue
-        }
+
+    $downloaded = 0
+    if (Test-Path -LiteralPath $part) { $downloaded = (Get-Item -LiteralPath $part).Length }
+    if ($downloaded -gt $size) { Remove-Item -LiteralPath $part; $downloaded = 0 }
+    if ($downloaded -ne $size) {
+        $url = 'https://github.com/bubuyier520/yierbubu-releases/releases/download/v126/YierBubu-Setup-v126-Windows-x64.exe'
+        curl.exe --fail --location --continue-at - --connect-timeout 20 --create-dirs --output $part $url
+        if ($LASTEXITCODE -ne 0) { throw '下载中断，重新执行同一段命令可续传。' }
     }
+
+    if ((Get-FileHash -LiteralPath $part -Algorithm SHA256).Hash -ne $sha256) {
+        Remove-Item -LiteralPath $part
+        throw 'SHA-256 校验失败，请重新下载。'
+    }
+    Move-Item -LiteralPath $part -Destination $file -Force
+    $file
 }
 ```
 
-完整使用说明随安装包提供。可在 Windows「设置 → 应用」中卸载。
+## 安装
+
+适用于 Windows 10/11 x64，运行前需要 [Microsoft .NET 8 桌面运行时（x64）](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-desktop-8.0.34-windows-x64-installer)。新电脑可以先安装运行时，再双击已校验的 EXE。升级前先退出旧版，安装后从桌面或开始菜单打开。 [.NET 8 支持状态](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
