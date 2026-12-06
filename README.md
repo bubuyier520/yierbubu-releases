@@ -25,7 +25,7 @@
     $release = ($json -join [Environment]::NewLine) | ConvertFrom-Json
     $tag = [string]$release.tag_name
     if ($release.draft -ne $false -or $release.prerelease -ne $false -or
-        $tag -notmatch '^v([1-9][0-9]{0,8})(\.[0-9]{1,8}){0,3}$' -or [int]$Matches[1] -lt 129) {
+        $tag -notmatch '^v([1-9][0-9]{0,8})(\.[0-9]{1,8}){0,3}$' -or [int]$Matches[1] -lt 130) {
         throw 'GitHub 返回的版本无法作为当前 Windows 安装版使用。请重试。'
     }
 
@@ -92,5 +92,3 @@
     "一二与布布 $tag 安装完成。"
 }
 ```
-
-如果 Windows 提示「智能应用控制」已拦截文件，请使用带受信任数字签名的安装包。SHA-256 校验用于确认下载文件与发布附件一致。 [微软智能应用控制说明](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
