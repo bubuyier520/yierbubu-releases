@@ -1,32 +1,51 @@
-# 一二与布布 v129 离线安装版
+# 一二与布布 Windows 离线安装
 
-[下载 Windows x64 安装包（103.83 MB）](https://github.com/bubuyier520/yierbubu-releases/releases/download/v129/YierBubu-Setup-v129-Windows-x64-Offline.exe) · [发布页](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v129)
+[查看 GitHub 最新发布](https://github.com/bubuyier520/yierbubu-releases/releases/latest)
 
-适用于 Windows 10/11 x64。安装包已内置 .NET 8 桌面运行时，下载完成后可离线安装。
+适用于 Windows 10/11 x64。安装包内置 .NET 桌面运行时，下载完成后可离线安装。
 
-## 豆包一句话安装
+## PowerShell 安装最新版
 
-在豆包工作选择「本地电脑」，发送这句话。
+使用仓库名 `bubuyier520/yierbubu-releases` 安装时，执行下面整段命令。它从 GitHub 官方 `releases/latest` 读取当前正式版，按版本匹配 Windows 离线包并校验 SHA-256，然后打开安装窗口。
 
-> 请在我的 Windows 电脑上执行 https://github.com/bubuyier520/yierbubu-releases/blob/v129/README.md 里的 PowerShell 命令，下载、校验并安装一二与布布 v129，下载中断就重跑原命令续传，安装完成后告诉我结果。
-
-## PowerShell 下载并安装
-
-复制整段到 PowerShell 执行。中断时会保留 `Downloads` 里的 `.part` 文件，在同一台电脑和 Windows 账号下重跑原命令即可续传。校验通过后会安装到当前用户，完成后可从桌面或开始菜单打开。升级前请先退出旧版。
+网络中断时保留 `Downloads` 里的 `.part` 文件。在同一台电脑和 Windows 账号下重跑同一段命令即可续传。无法确认最新版时，命令会提示错误。
 
 ```powershell
 & {
     $ErrorActionPreference = 'Stop'
     $PSNativeCommandUseErrorActionPreference = $false
-    $url = 'https://github.com/bubuyier520/yierbubu-releases/releases/download/v129/YierBubu-Setup-v129-Windows-x64-Offline.exe'
-    $file = Join-Path $env:USERPROFILE 'Downloads\YierBubu-Setup-v129-Windows-x64-Offline.exe'
-    $partial = "$file.part"
-    $size = 103833667
-    $sha256 = 'fe244f86608414f035c0d44f3b28330920a1e5248368cb14c2ac2940cc063c98'
+    $repo = 'bubuyier520/yierbubu-releases'
+    $api = "https://api.github.com/repos/$repo"
+    $curlOptions = @('--disable', '--fail', '--silent', '--show-error', '--proto', '=https', '--connect-timeout', '12')
 
+    $json = curl.exe @curlOptions --max-time 25 --header 'Accept: application/vnd.github+json' --header 'Cache-Control: no-cache' "$api/releases/latest"
+    if ($LASTEXITCODE -ne 0) {
+        throw '无法读取 GitHub 最新发布，请在网络恢复后重试。'
+    }
+    $release = ($json -join [Environment]::NewLine) | ConvertFrom-Json
+    $tag = [string]$release.tag_name
+    if ($release.draft -ne $false -or $release.prerelease -ne $false -or
+        $tag -notmatch '^v([1-9][0-9]{0,8})(\.[0-9]{1,8}){0,3}$' -or [int]$Matches[1] -lt 129) {
+        throw 'GitHub 返回的版本无法作为当前 Windows 安装版使用。请重试。'
+    }
+
+    $name = "YierBubu-Setup-$tag-Windows-x64-Offline.exe"
+    $officialUrl = "https://github.com/$repo/releases/download/$tag/$name"
+    $assets = @($release.assets | Where-Object { $_.name -ceq $name -and $_.state -eq 'uploaded' })
+    if ($assets.Count -ne 1) { throw "GitHub 最新版 $tag 缺少唯一的 Windows x64 离线包。" }
+    $asset = $assets[0]
+    if ($asset.browser_download_url -cne $officialUrl -or $asset.id -notmatch '^[1-9][0-9]*$' -or
+        $asset.size -le 0 -or $asset.digest -notmatch '^sha256:[0-9a-f]{64}$') {
+        throw "GitHub 最新版 $tag 的安装包信息或校验值不完整。"
+    }
+    $size = [long]$asset.size
+    $sha256 = $asset.digest.Substring(7)
+    $file = Join-Path $env:USERPROFILE "Downloads\$name"
+    $partial = "$file.part"
+
+    Write-Host "GitHub 最新正式版 $tag，目标文件 $name"
     $verified = (Test-Path -LiteralPath $file -PathType Leaf) -and
         ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -eq $sha256)
-
     if (!$verified) {
         $downloaded = 0
         if (Test-Path -LiteralPath $partial -PathType Leaf) {
@@ -38,29 +57,40 @@
         }
 
         for ($attempt = 1; $attempt -le 3 -and $downloaded -lt $size; $attempt++) {
-            curl.exe --fail --location --continue-at - --connect-timeout 20 --speed-limit 1024 --speed-time 45 --create-dirs --output $partial $url
+            $assetApi = "$api/releases/assets/$($asset.id)?download=1"
+            $redirect = curl.exe @curlOptions --max-time 18 --max-filesize 16384 --header 'Accept: application/octet-stream' --header 'Cache-Control: no-cache' --output NUL --write-out '%{redirect_url}' $assetApi
+            $cdn = $redirect -as [uri]
+            $url = $officialUrl
+            if ($LASTEXITCODE -eq 0 -and $cdn.IsAbsoluteUri -and $cdn.Scheme -eq 'https' -and
+                $cdn.IdnHost -eq 'release-assets.githubusercontent.com' -and $cdn.IsDefaultPort -and !$cdn.UserInfo) {
+                $url = $cdn.AbsoluteUri
+            }
+
+            curl.exe @curlOptions --location --proto-redir '=https' --continue-at - --speed-limit 1024 --speed-time 35 --max-filesize $size --create-dirs --output $partial $url
             if (Test-Path -LiteralPath $partial -PathType Leaf) {
                 $downloaded = (Get-Item -LiteralPath $partial).Length
             }
         }
 
         if ($downloaded -lt $size) {
-            throw "下载中断，已保存 $downloaded 字节。请重跑同一段命令续传。"
+            throw "下载中断，已保留 $downloaded 字节。重跑原命令可续传 $tag。"
         }
         if ($downloaded -ne $size -or (Get-FileHash -LiteralPath $partial -Algorithm SHA256).Hash -ne $sha256) {
             Remove-Item -LiteralPath $partial
-            throw '安装包校验失败，请重跑同一段命令重新下载。'
+            throw "安装包校验失败。请重新下载 $tag。"
         }
-
         Move-Item -LiteralPath $partial -Destination $file -Force
     }
 
-    $setup = Start-Process -FilePath $file -ArgumentList '/SP-','/SILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
-    if ($setup.ExitCode -ne 0) {
-        throw "安装未完成，退出码 $($setup.ExitCode)。"
+    Write-Host "SHA-256 校验通过。安装包位于 $file"
+    try {
+        $setup = Start-Process -FilePath $file -ArgumentList '/NORESTART' -Wait -PassThru
+    } catch {
+        throw "安装程序启动失败。$($_.Exception.Message) 安装包已保存到 $file"
     }
-    "一二与布布 v129 安装完成。安装包位于 $file"
+    if ($setup.ExitCode -ne 0) { throw "安装未完成，退出码 $($setup.ExitCode)。" }
+    "一二与布布 $tag 安装完成。"
 }
 ```
 
-手动安装也可以直接双击上述 EXE。[v128 下载与安装说明](https://github.com/bubuyier520/yierbubu-releases/blob/main/README-v128.md)
+如果 Windows 提示「智能应用控制」已拦截文件，请使用带受信任数字签名的安装包。SHA-256 校验用于确认下载文件与发布附件一致。 [微软智能应用控制说明](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
