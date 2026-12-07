@@ -1,50 +1,37 @@
-# 一二与布布 Windows 离线安装
+# 一二与布布 v131 Windows 离线安装
 
-[查看 GitHub 最新发布](https://github.com/bubuyier520/yierbubu-releases/releases/latest)
+[直接下载最新正式版 v131](https://github.com/bubuyier520/yierbubu-releases/releases/download/v131/YierBubu-Setup-v131-Windows-x64-Offline.exe) · [GitHub v131 发布页](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v131)
 
 适用于 Windows 10/11 x64。安装包内置 .NET 桌面运行时，下载完成后可离线安装。
 
-## PowerShell 安装最新版
+如果浏览器缓存或下载记录仍显示 v130，请从上方 v131 固定链接重新下载。确认文件名为 `YierBubu-Setup-v131-Windows-x64-Offline.exe`，打开安装包后确认安装窗口显示 v131。
 
-使用仓库名 `bubuyier520/yierbubu-releases` 安装时，执行下面整段命令。它从 GitHub 官方 `releases/latest` 读取当前正式版，按版本匹配 Windows 离线包并校验 SHA-256，然后打开安装窗口。
+- **安装包大小** 103,838,248 字节
+- **SHA-256** `ed0af5502f441377d3f9f3951b1b6c46638d59bf59d4cb324030a462a08e870d`
 
-网络中断时保留 `Downloads` 里的 `.part` 文件。在同一台电脑和 Windows 账号下重跑同一段命令即可续传。无法确认最新版时，命令会提示错误。
+## 用 PowerShell 下载并安装 v131
+
+在 PowerShell 中运行下面整段命令。命令使用 v131 固定下载地址，校验文件大小、SHA-256 和安装包版本，再打开安装窗口。网络中断时保留「下载」目录里的 `.part` 文件，重跑同一段命令即可续传。
 
 ```powershell
 & {
     $ErrorActionPreference = 'Stop'
     $PSNativeCommandUseErrorActionPreference = $false
     $repo = 'bubuyier520/yierbubu-releases'
-    $api = "https://api.github.com/repos/$repo"
-    $curlOptions = @('--disable', '--fail', '--silent', '--show-error', '--proto', '=https', '--connect-timeout', '12')
-
-    $json = curl.exe @curlOptions --max-time 25 --header 'Accept: application/vnd.github+json' --header 'Cache-Control: no-cache' "$api/releases/latest"
-    if ($LASTEXITCODE -ne 0) {
-        throw '无法读取 GitHub 最新发布，请在网络恢复后重试。'
-    }
-    $release = ($json -join [Environment]::NewLine) | ConvertFrom-Json
-    $tag = [string]$release.tag_name
-    if ($release.draft -ne $false -or $release.prerelease -ne $false -or
-        $tag -notmatch '^v([1-9][0-9]{0,8})(\.[0-9]{1,8}){0,3}$' -or [int]$Matches[1] -lt 130) {
-        throw 'GitHub 返回的版本无法作为当前 Windows 安装版使用。请重试。'
-    }
-
+    $tag = 'v131'
     $name = "YierBubu-Setup-$tag-Windows-x64-Offline.exe"
     $officialUrl = "https://github.com/$repo/releases/download/$tag/$name"
-    $assets = @($release.assets | Where-Object { $_.name -ceq $name -and $_.state -eq 'uploaded' })
-    if ($assets.Count -ne 1) { throw "GitHub 最新版 $tag 缺少唯一的 Windows x64 离线包。" }
-    $asset = $assets[0]
-    if ($asset.browser_download_url -cne $officialUrl -or $asset.id -notmatch '^[1-9][0-9]*$' -or
-        $asset.size -le 0 -or $asset.digest -notmatch '^sha256:[0-9a-f]{64}$') {
-        throw "GitHub 最新版 $tag 的安装包信息或校验值不完整。"
-    }
-    $size = [long]$asset.size
-    $sha256 = $asset.digest.Substring(7)
+    $api = "https://api.github.com/repos/$repo/releases"
+    $size = 103838248
+    $sha256 = 'ed0af5502f441377d3f9f3951b1b6c46638d59bf59d4cb324030a462a08e870d'
     $file = Join-Path $env:USERPROFILE "Downloads\$name"
     $partial = "$file.part"
+    $curlOptions = @('--disable', '--fail', '--silent', '--show-error', '--proto', '=https',
+        '--connect-timeout', '12', '--header', 'Cache-Control: no-cache')
 
-    Write-Host "GitHub 最新正式版 $tag，目标文件 $name"
+    Write-Host "下载最新正式版 $tag。正在校验 $name"
     $verified = (Test-Path -LiteralPath $file -PathType Leaf) -and
+        ((Get-Item -LiteralPath $file).Length -eq $size) -and
         ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -eq $sha256)
     if (!$verified) {
         $downloaded = 0
@@ -57,32 +44,54 @@
         }
 
         for ($attempt = 1; $attempt -le 3 -and $downloaded -lt $size; $attempt++) {
-            $assetApi = "$api/releases/assets/$($asset.id)?download=1"
-            $redirect = curl.exe @curlOptions --max-time 18 --max-filesize 16384 --header 'Accept: application/octet-stream' --header 'Cache-Control: no-cache' --output NUL --write-out '%{redirect_url}' $assetApi
-            $cdn = $redirect -as [uri]
             $url = $officialUrl
-            if ($LASTEXITCODE -eq 0 -and $cdn.IsAbsoluteUri -and $cdn.Scheme -eq 'https' -and
-                $cdn.IdnHost -eq 'release-assets.githubusercontent.com' -and $cdn.IsDefaultPort -and !$cdn.UserInfo) {
-                $url = $cdn.AbsoluteUri
+            if ($attempt -gt 1) {
+                $json = curl.exe @curlOptions --max-time 15 --header 'Accept: application/vnd.github+json' "$api/tags/$tag"
+                if ($LASTEXITCODE -eq 0) {
+                    $release = ($json -join [Environment]::NewLine) | ConvertFrom-Json
+                    $assets = @($release.assets | Where-Object {
+                        $_.name -ceq $name -and $_.browser_download_url -ceq $officialUrl -and
+                        $_.state -eq 'uploaded' -and $_.id -match '^[1-9][0-9]*$' -and
+                        $_.size -eq $size -and $_.digest -eq "sha256:$sha256"
+                    })
+                    if ($release.tag_name -ceq $tag -and $release.draft -eq $false -and
+                        $release.prerelease -eq $false -and $assets.Count -eq 1) {
+                        $assetUrl = "$api/assets/$($assets[0].id)?download=1"
+                        $redirect = curl.exe @curlOptions --max-time 18 --max-filesize 16384 --header 'Accept: application/octet-stream' --output NUL --write-out '%{redirect_url}' $assetUrl
+                        $cdn = $redirect -as [uri]
+                        if ($LASTEXITCODE -eq 0 -and $cdn.IsAbsoluteUri -and $cdn.Scheme -eq 'https' -and
+                            $cdn.IdnHost -eq 'release-assets.githubusercontent.com' -and $cdn.IsDefaultPort -and !$cdn.UserInfo) {
+                            $url = $cdn.AbsoluteUri
+                        }
+                    }
+                }
             }
 
             curl.exe @curlOptions --location --proto-redir '=https' --continue-at - --speed-limit 1024 --speed-time 35 --max-filesize $size --create-dirs --output $partial $url
+            $curlExit = $LASTEXITCODE
             if (Test-Path -LiteralPath $partial -PathType Leaf) {
                 $downloaded = (Get-Item -LiteralPath $partial).Length
+                if (($curlExit -eq 33 -and $downloaded -lt $size) -or $downloaded -gt $size) {
+                    Remove-Item -LiteralPath $partial
+                    $downloaded = 0
+                }
             }
         }
 
         if ($downloaded -lt $size) {
             throw "下载中断，已保留 $downloaded 字节。重跑原命令可续传 $tag。"
         }
-        if ($downloaded -ne $size -or (Get-FileHash -LiteralPath $partial -Algorithm SHA256).Hash -ne $sha256) {
+        if ((Get-FileHash -LiteralPath $partial -Algorithm SHA256).Hash -ne $sha256) {
             Remove-Item -LiteralPath $partial
             throw "安装包校验失败。请重新下载 $tag。"
         }
         Move-Item -LiteralPath $partial -Destination $file -Force
     }
 
-    Write-Host "SHA-256 校验通过。安装包位于 $file"
+    if ((Get-Item -LiteralPath $file).VersionInfo.FileVersion.Trim() -ne '131.0.0.0') {
+        throw '安装包版本无法确认为 v131。请从 v131 固定链接重新下载。'
+    }
+    Write-Host "v131 版本与 SHA-256 校验通过。安装包位于 $file"
     try {
         $setup = Start-Process -FilePath $file -ArgumentList '/NORESTART' -Wait -PassThru
     } catch {
