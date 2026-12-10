@@ -1,29 +1,29 @@
-# 一二与布布 v131 Windows 离线安装
+# 一二与布布 v132 Windows 离线安装
 
-[直接下载最新正式版 v131](https://github.com/bubuyier520/yierbubu-releases/releases/download/v131/YierBubu-Setup-v131-Windows-x64-Offline.exe) · [GitHub v131 发布页](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v131)
+[直接下载最新正式版 v132](https://github.com/bubuyier520/yierbubu-releases/releases/download/v132/YierBubu-Setup-v132-Windows-x64-Offline.exe) · [GitHub v132 发布页](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v132)
 
 适用于 Windows 10/11 x64。安装包内置 .NET 桌面运行时，下载完成后可离线安装。
 
-如果浏览器缓存或下载记录仍显示 v130，请从上方 v131 固定链接重新下载。确认文件名为 `YierBubu-Setup-v131-Windows-x64-Offline.exe`，打开安装包后确认安装窗口显示 v131。
+如果浏览器缓存或下载记录仍显示 v131，请从上方 v132 固定链接重新下载。确认文件名为 `YierBubu-Setup-v132-Windows-x64-Offline.exe`，打开安装包后确认安装窗口显示 v132。
 
-- **安装包大小** 103,838,248 字节
-- **SHA-256** `ed0af5502f441377d3f9f3951b1b6c46638d59bf59d4cb324030a462a08e870d`
+- **安装包大小** 104,128,604 字节
+- **SHA-256** `df78d397089053d0e2fda524003ee104cd75200775ba71801114075b5a40cd0a`
 
-## 用 PowerShell 下载并安装 v131
+## 用 PowerShell 下载并安装 v132
 
-在 PowerShell 中运行下面整段命令。命令使用 v131 固定下载地址，校验文件大小、SHA-256 和安装包版本，再打开安装窗口。网络中断时保留「下载」目录里的 `.part` 文件，重跑同一段命令即可续传。
+在 PowerShell 中运行下面整段命令。命令使用 v132 固定下载地址，校验文件大小、SHA-256 和安装包版本，再打开安装窗口。网络中断时保留「下载」目录里的 `.part` 文件，重跑同一段命令即可续传。
 
 ```powershell
 & {
     $ErrorActionPreference = 'Stop'
     $PSNativeCommandUseErrorActionPreference = $false
     $repo = 'bubuyier520/yierbubu-releases'
-    $tag = 'v131'
+    $tag = 'v132'
     $name = "YierBubu-Setup-$tag-Windows-x64-Offline.exe"
     $officialUrl = "https://github.com/$repo/releases/download/$tag/$name"
     $api = "https://api.github.com/repos/$repo/releases"
-    $size = 103838248
-    $sha256 = 'ed0af5502f441377d3f9f3951b1b6c46638d59bf59d4cb324030a462a08e870d'
+    $size = 104128604
+    $sha256 = 'df78d397089053d0e2fda524003ee104cd75200775ba71801114075b5a40cd0a'
     $file = Join-Path $env:USERPROFILE "Downloads\$name"
     $partial = "$file.part"
     $curlOptions = @('--disable', '--fail', '--silent', '--show-error', '--proto', '=https',
@@ -88,10 +88,10 @@
         Move-Item -LiteralPath $partial -Destination $file -Force
     }
 
-    if ((Get-Item -LiteralPath $file).VersionInfo.FileVersion.Trim() -ne '131.0.0.0') {
-        throw '安装包版本无法确认为 v131。请从 v131 固定链接重新下载。'
+    if ((Get-Item -LiteralPath $file).VersionInfo.FileVersion.Trim() -ne '132.0.0.0') {
+        throw '安装包版本无法确认为 v132。请从 v132 固定链接重新下载。'
     }
-    Write-Host "v131 版本与 SHA-256 校验通过。安装包位于 $file"
+    Write-Host "v132 版本与 SHA-256 校验通过。安装包位于 $file"
     try {
         $setup = Start-Process -FilePath $file -ArgumentList '/NORESTART' -Wait -PassThru
     } catch {
