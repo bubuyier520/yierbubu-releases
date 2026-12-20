@@ -1,17 +1,25 @@
-# 一二与布布 Windows 离线安装
+# 一二与布布 v136 安装指南
 
-[最新正式版发布页](https://github.com/bubuyier520/yierbubu-releases/releases/latest) · [直接下载 v135 安装程序](https://github.com/bubuyier520/yierbubu-releases/releases/download/v135/YierBubu-Setup-v135-Windows-x64-Offline.exe)
+[最新正式版发布页](https://github.com/bubuyier520/yierbubu-releases/releases/latest) · [直接下载 v136 安装程序](https://github.com/bubuyier520/yierbubu-releases/releases/download/v136/YierBubu-Setup-v136-Windows-x64-Offline.exe)
 
 适用于 Windows 10/11 x64。安装包内置 .NET 桌面运行时，下载后可离线安装。升级前请先退出正在运行的桌宠，再双击安装程序并沿用原安装目录。
 
-如果缓存或下载记录仍显示 v134，请使用上面的 v135 固定下载链接，核对文件名为 `YierBubu-Setup-v135-Windows-x64-Offline.exe`，安装窗口显示 v135。
+如果缓存或下载记录仍显示 v135，请使用上面的 v136 固定下载链接，核对文件名为 `YierBubu-Setup-v136-Windows-x64-Offline.exe`，安装窗口显示 v136。
 
-- **安装包大小** 106,113,720 字节
-- **SHA-256** `b40ac730cbf1d55114f9a4f7083216ad19f0012e5d1edc56feb9dc68ea633c02`
+- **安装包大小** 106,227,765 字节
+- **SHA-256** `750ca69e969fe0f6cbb18673f0732efcf9a95ab8c255ca30d53c8063a404db92`
 
-## 让助手安装最新版
+## 让豆包安装最新版
 
-> 帮我把 GitHub 上 bubuyier520/yierbubu-releases 的最新正式版安装好。请从 GitHub Releases 查询最新正式版，下载对应的 Windows x64 离线 EXE，核对版本和 SHA-256。若缓存仍显示 v134，请重新查询，安装 v135 或更新的正式版。
+打开豆包电脑版，切换到「豆包工作」，发送下面这句话。
+
+> 帮我把github上bubuyier520/yierbubu-releases 安装
+
+Windows 10/11 x64 请使用上方 Windows 离线安装包。Win7 SP1、macOS 和银河麒麟请在[发布页](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v136)按系统和处理器选择对应附件。
+
+也可以发送完整指令。
+
+> 帮我把 GitHub 上 bubuyier520/yierbubu-releases 的最新正式版安装好。请从 GitHub Releases 查询最新正式版，下载对应的 Windows x64 离线 EXE，核对版本和 SHA-256。若缓存仍显示 v135，请重新查询，安装 v136 或更新的正式版。
 
 ## 用 PowerShell 下载并安装
 
