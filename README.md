@@ -1,8 +1,8 @@
-# 一二与布布 v136 安装指南
+# 一二与布布安装指南
 
-**Windows 10 / 11 x64**　[直接下载 v136 离线安装程序](https://github.com/bubuyier520/yierbubu-releases/releases/download/v136/YierBubu-Setup-v136-Windows-x64-Offline.exe) · [最新正式版发布页](https://github.com/bubuyier520/yierbubu-releases/releases/latest)
+**Windows 10 / 11 x64**　[直接下载 v137 离线安装程序](https://github.com/bubuyier520/yierbubu-releases/releases/download/v137/YierBubu-Setup-v137-Windows-x64-Offline.exe) · [最新正式版发布页](https://github.com/bubuyier520/yierbubu-releases/releases/latest)
 
-Windows 7 SP1、Mac 和银河麒麟用户请按下表选择安装包。升级前请先退出正在运行的桌宠。
+Windows 10/11 x64 最新版为 **v137**，支持自定义烟花，新增兼容渲染模式，并修复了部分中文路径下的启动问题。Windows 7 SP1、Mac 和银河麒麟 amd64 仍使用 **v136**。升级前请先退出正在运行的桌宠。
 
 ## 让豆包或其他 AI 助手安装
 
@@ -18,9 +18,9 @@ Windows 7 SP1、Mac 和银河麒麟用户请按下表选择安装包。升级前
 
 ## 按系统选择安装包
 
-| 目标系统 | 处理器或系统架构 | v136 官方下载 | 安装方法 |
+| 目标系统 | 处理器或系统架构 | 官方安装包 | 安装方法 |
 | --- | --- | --- | --- |
-| Windows 10 / 11 | 64 位 x64（Intel 或 AMD） | [YierBubu-Setup-v136-Windows-x64-Offline.exe](https://github.com/bubuyier520/yierbubu-releases/releases/download/v136/YierBubu-Setup-v136-Windows-x64-Offline.exe) | 双击安装，升级时沿用原目录 |
+| Windows 10 / 11 | 64 位 x64（Intel 或 AMD） | [YierBubu-Setup-v137-Windows-x64-Offline.exe](https://github.com/bubuyier520/yierbubu-releases/releases/download/v137/YierBubu-Setup-v137-Windows-x64-Offline.exe) | 双击安装，升级时沿用原目录 |
 | Windows 7 SP1 | 32 位 x86 或 64 位 x64 | [YierBubu-v136-Win7-SP1-Setup.exe](https://github.com/bubuyier520/yierbubu-releases/releases/download/v136/YierBubu-v136-Win7-SP1-Setup.exe) | 双击安装，程序自动选择位数 |
 | macOS 12 及以上 | Apple 芯片（M 系列） | [YierBubu-v136-macOS-arm64.dmg](https://github.com/bubuyier520/yierbubu-releases/releases/download/v136/YierBubu-v136-macOS-arm64.dmg) | 打开 DMG，将应用拖入「应用程序」 |
 | macOS 12 及以上 | Intel 处理器 | [YierBubu-v136-macOS-x64.dmg](https://github.com/bubuyier520/yierbubu-releases/releases/download/v136/YierBubu-v136-macOS-x64.dmg) | 打开 DMG，将应用拖入「应用程序」 |
@@ -32,11 +32,13 @@ Windows 7 SP1、Mac 和银河麒麟用户请按下表选择安装包。升级前
 
 先确认目标电脑。远程安装时，以目标电脑的信息为准。若只能看到云端、容器或 WSL 环境，请让用户确认目标系统和架构。
 
-- **Windows**　查看「系统信息」中的系统名称、版本和系统类型。也可用 `Get-CimInstance Win32_OperatingSystem` 读取 `Caption`、`OSArchitecture` 和 `ServicePackMajorVersion`，用 `Get-CimInstance Win32_Processor` 读取 `Architecture`（9 为 x64，0 为 x86，12 为 ARM64）。旧版 PowerShell 可改用 `Get-WmiObject`。Windows 10/11 仅在系统为 64 位且处理器为 x64 时选 `YierBubu-Setup-v136-Windows-x64-Offline.exe`，即使助手进程是 32 位也一样。只有 Windows 7 已安装 SP1 才选 Win7 包。
+- **Windows**　查看「系统信息」中的系统名称、版本和系统类型。也可用 `Get-CimInstance Win32_OperatingSystem` 读取 `Caption`、`OSArchitecture` 和 `ServicePackMajorVersion`，用 `Get-CimInstance Win32_Processor` 读取 `Architecture`（9 为 x64，0 为 x86，12 为 ARM64）。旧版 PowerShell 可改用 `Get-WmiObject`。Windows 10/11 仅在系统为 64 位且处理器为 x64 时选 `YierBubu-Setup-v137-Windows-x64-Offline.exe`，即使助手进程是 32 位也一样。只有 Windows 7 已安装 SP1 才选 Win7 包。
 - **Mac**　查看「关于本机」的系统版本和芯片，或运行 `sw_vers -productVersion` 和 `sysctl -n hw.optional.arm64`。后者返回 `1` 时选 Apple 芯片版。Rosetta 下的 `uname -m` 可能显示 `x86_64`，仅在确认是 Intel 处理器后才选 x64 版。
 - **银河麒麟**　从 `/etc/os-release` 确认发行版，再运行 `dpkg --print-architecture`。仅当结果为 `amd64` 且使用银河麒麟桌面 DEB 系统时安装。
 
-1. 查询 [GitHub 最新正式版](https://api.github.com/repos/bubuyier520/yierbubu-releases/releases/latest)，读取 `tag_name` 和 `assets`。本表对应 `v136`。如果最新版本查询返回旧缓存，请重新查询或打开 [v136 正式版](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v136)。如有更新版本，请先读取最新安装指南。
+1. 根据目标系统选择发布页，再读取对应的 `tag_name` 和 `assets`。
+   - **Windows 10 / 11 x64**　查询 [GitHub 最新正式版](https://api.github.com/repos/bubuyier520/yierbubu-releases/releases/latest)，当前为 [v137](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v137)。请优先执行下方原有的 PowerShell 脚本。若查询结果低于 v137，请刷新缓存并重新查询，或直接使用本页的 v137 安装包和校验值。如有更新的正式版，请以最新安装指南为准。
+   - **Windows 7 SP1、macOS、银河麒麟 amd64**　查询 [v136 发布信息](https://api.github.com/repos/bubuyier520/yierbubu-releases/releases/tags/v136)，使用 [v136 发布页](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v136) 中与系统和架构匹配的安装包。v137 仅提供 Windows 10 / 11 x64 安装包。
 2. 按上表完整文件名精确匹配唯一一个 `state` 为 `uploaded` 的附件，使用它的 `browser_download_url`。版本标题、附件顺序、文件扩展名和校验清单都不能单独用来选包。跳过源码压缩包和校验文件。
 3. 核对下载字节数与 `size`，并将本地 SHA-256 与同一附件 `digest` 中的哈希值比对。Windows 可用 `Get-FileHash`，Mac 可用 `shasum -a 256`，麒麟可用 `sha256sum`。旧版 Windows 缺少 `Get-FileHash` 时可用 `certutil -hashfile "安装包路径" SHA256`。
 4. 系统不在表内、找不到唯一匹配的附件或校验失败时，停止安装并说明原因。请勿换用其他系统、架构或旧版本的包。
@@ -67,10 +69,10 @@ Windows 7 SP1、Mac 和银河麒麟用户请按下表选择安装包。升级前
 
 ## Windows 10 / 11 x64 离线安装与断点续传
 
-安装包内置 .NET 桌面运行时，下载后可离线安装。如果缓存仍显示旧版本，请使用页面顶部的 v136 直链，核对文件名为 `YierBubu-Setup-v136-Windows-x64-Offline.exe`，安装窗口显示 v136。
+安装包内置 .NET 桌面运行时，下载后可离线安装。如果缓存仍显示旧版本，请使用页面顶部的 v137 直链，核对文件名为 `YierBubu-Setup-v137-Windows-x64-Offline.exe`，安装窗口显示 v137。
 
-- **安装包大小** 106,227,765 字节
-- **SHA-256** `750ca69e969fe0f6cbb18673f0732efcf9a95ab8c255ca30d53c8063a404db92`
+- **安装包大小** 108,184,198 字节
+- **SHA-256** `bd662b2eb28097d57440c270ec9a1ec82368f4be1809720879a2efd2048a9ccb`
 
 ### 用 PowerShell 下载并安装
 
