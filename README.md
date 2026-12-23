@@ -2,7 +2,7 @@
 
 **Windows 10 / 11 x64**　[直接下载 v137 离线安装程序](https://github.com/bubuyier520/yierbubu-releases/releases/download/v137/YierBubu-Setup-v137-Windows-x64-Offline.exe) · [最新正式版发布页](https://github.com/bubuyier520/yierbubu-releases/releases/latest)
 
-Windows 10/11 x64 最新版为 **v137**，支持自定义烟花，新增兼容渲染模式，并修复了部分中文路径下的启动问题。Windows 7 SP1、Mac 和银河麒麟 amd64 仍使用 **v136**。升级前请先退出正在运行的桌宠。
+Windows 10/11 x64 最新版为 **v137**，支持自定义烟花，新增兼容渲染模式，并修复了部分中文路径下的启动问题。Windows 7 SP1、Mac 和银河麒麟桌面版（amd64、arm64） 仍使用 **v136**。升级前请先退出正在运行的桌宠。
 
 ## 让豆包或其他 AI 助手安装
 
@@ -25,8 +25,9 @@ Windows 10/11 x64 最新版为 **v137**，支持自定义烟花，新增兼容�
 | macOS 12 及以上 | Apple 芯片（M 系列） | [YierBubu-v136-macOS-arm64.dmg](https://github.com/bubuyier520/yierbubu-releases/releases/download/v136/YierBubu-v136-macOS-arm64.dmg) | 打开 DMG，将应用拖入「应用程序」 |
 | macOS 12 及以上 | Intel 处理器 | [YierBubu-v136-macOS-x64.dmg](https://github.com/bubuyier520/yierbubu-releases/releases/download/v136/YierBubu-v136-macOS-x64.dmg) | 打开 DMG，将应用拖入「应用程序」 |
 | 银河麒麟桌面版（DEB） | amd64（x86_64） | [YierBubu-v136-Kylin-amd64.deb](https://github.com/bubuyier520/yierbubu-releases/releases/download/v136/YierBubu-v136-Kylin-amd64.deb) | 双击 DEB，按系统提示安装 |
+| 银河麒麟桌面版（DEB） | arm64（aarch64） | [YierBubu-v136-Kylin-arm64.deb](https://github.com/bubuyier520/yierbubu-releases/releases/download/v136/YierBubu-v136-Kylin-arm64.deb) | 双击 DEB，按系统提示安装 |
 
-**银河麒麟 ARM64（aarch64）暂无安装包。** 请勿安装 amd64 版或 Mac 的 ARM64 版。Mac 测试版仅做了本地签名，未经 Apple 公证，系统可能阻止打开。
+**银河麒麟请按处理器架构选包。** ARM64 版已通过包内校验，尚未在 V10 SP1 真机上验证。龙芯 LoongArch 和 RPM 系统暂无对应包。Mac 测试版仅做了本地签名，未经 Apple 公证，系统可能阻止打开。
 
 ## AI 助手如何识别系统和校验下载
 
@@ -34,11 +35,11 @@ Windows 10/11 x64 最新版为 **v137**，支持自定义烟花，新增兼容�
 
 - **Windows**　查看「系统信息」中的系统名称、版本和系统类型。也可用 `Get-CimInstance Win32_OperatingSystem` 读取 `Caption`、`OSArchitecture` 和 `ServicePackMajorVersion`，用 `Get-CimInstance Win32_Processor` 读取 `Architecture`（9 为 x64，0 为 x86，12 为 ARM64）。旧版 PowerShell 可改用 `Get-WmiObject`。Windows 10/11 仅在系统为 64 位且处理器为 x64 时选 `YierBubu-Setup-v137-Windows-x64-Offline.exe`，即使助手进程是 32 位也一样。只有 Windows 7 已安装 SP1 才选 Win7 包。
 - **Mac**　查看「关于本机」的系统版本和芯片，或运行 `sw_vers -productVersion` 和 `sysctl -n hw.optional.arm64`。后者返回 `1` 时选 Apple 芯片版。Rosetta 下的 `uname -m` 可能显示 `x86_64`，仅在确认是 Intel 处理器后才选 x64 版。
-- **银河麒麟**　从 `/etc/os-release` 确认发行版，再运行 `dpkg --print-architecture`。仅当结果为 `amd64` 且使用银河麒麟桌面 DEB 系统时安装。
+- **银河麒麟**　查看 `/etc/os-release` 确认使用银河麒麟桌面 DEB 系统，再运行 `dpkg --print-architecture`。返回 amd64 选 YierBubu-v136-Kylin-amd64.deb，返回 arm64 选 YierBubu-v136-Kylin-arm64.deb。其他架构或无法识别时停止安装。
 
 1. 根据目标系统选择发布页，再读取对应的 `tag_name` 和 `assets`。
    - **Windows 10 / 11 x64**　查询 [GitHub 最新正式版](https://api.github.com/repos/bubuyier520/yierbubu-releases/releases/latest)，当前为 [v137](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v137)。请优先执行下方原有的 PowerShell 脚本。若查询结果低于 v137，请刷新缓存并重新查询，或直接使用本页的 v137 安装包和校验值。如有更新的正式版，请以最新安装指南为准。
-   - **Windows 7 SP1、macOS、银河麒麟 amd64**　查询 [v136 发布信息](https://api.github.com/repos/bubuyier520/yierbubu-releases/releases/tags/v136)，使用 [v136 发布页](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v136) 中与系统和架构匹配的安装包。v137 仅提供 Windows 10 / 11 x64 安装包。
+   - **Windows 7 SP1、macOS、银河麒麟 amd64 / arm64**　查询 [v136 发布信息](https://api.github.com/repos/bubuyier520/yierbubu-releases/releases/tags/v136)，使用 [v136 发布页](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v136) 中与系统和架构匹配的安装包。v137 仅提供 Windows 10 / 11 x64 安装包。
 2. 按上表完整文件名精确匹配唯一一个 `state` 为 `uploaded` 的附件，使用它的 `browser_download_url`。版本标题、附件顺序、文件扩展名和校验清单都不能单独用来选包。跳过源码压缩包和校验文件。
 3. 核对下载字节数与 `size`，并将本地 SHA-256 与同一附件 `digest` 中的哈希值比对。Windows 可用 `Get-FileHash`，Mac 可用 `shasum -a 256`，麒麟可用 `sha256sum`。旧版 Windows 缺少 `Get-FileHash` 时可用 `certutil -hashfile "安装包路径" SHA256`。
 4. 系统不在表内、找不到唯一匹配的附件或校验失败时，停止安装并说明原因。请勿换用其他系统、架构或旧版本的包。
@@ -61,9 +62,9 @@ Windows 10/11 x64 最新版为 **v137**，支持自定义烟花，新增兼容�
 2. 挂载镜像，将「一二与布布.app」复制到「应用程序」。升级时先退出旧版。推出镜像后从「应用程序」启动，核对应用版本为 `136.0.0`。
 3. 如果系统拦截未公证的应用，请向用户说明「已复制，尚未启动」，保留系统保护设置，参阅 [Apple 的说明](https://support.apple.com/zh-cn/102445)。
 
-### 银河麒麟桌面版 amd64
+### 银河麒麟桌面版 amd64 / arm64
 
-1. 仅在银河麒麟桌面 DEB 系统且 `dpkg --print-architecture` 返回 `amd64` 时继续。用 `dpkg-deb -f ./YierBubu-v136-Kylin-amd64.deb Package Version Architecture` 核对包名 `yierbubu-kylin`、版本 `136` 和架构 `amd64`。
+1. 仅在银河麒麟桌面 DEB 系统且 `dpkg --print-architecture` 返回 `amd64` 或 `arm64` 时继续。用 `dpkg-deb -f ./YierBubu-v136-Kylin-amd64.deb Package Version Architecture` 核对包名 `yierbubu-kylin`、版本 `136`，并确认架构与系统一致。下方以 amd64 为例。ARM64 电脑请将两条命令中的文件名都换成 `YierBubu-v136-Kylin-arm64.deb`。
 2. 在下载目录执行 `sudo apt-get --no-remove install ./YierBubu-v136-Kylin-amd64.deb`，或用系统安装器打开 DEB。授权由用户在系统提示中完成。
 3. 通过 `dpkg-query -W -f='${Status} ${Version}' yierbubu-kylin` 确认结果为 `install ok installed 136`，再以普通用户从应用菜单启动「一二与布布桌宠」。
 
