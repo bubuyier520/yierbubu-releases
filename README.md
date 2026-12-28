@@ -1,6 +1,6 @@
 # 一二与布布安装指南
 
-**Windows 10 / 11 x64**　[下载最新正式版](https://github.com/bubuyier520/yierbubu-releases/releases/latest) · [Windows 最新版清单](https://raw.githubusercontent.com/bubuyier520/yierbubu-releases/main/latest.json) · [手动下载 v138 离线安装程序](https://github.com/bubuyier520/yierbubu-releases/releases/download/v138/YierBubu-Setup-v138-Windows-x64-Offline.exe)
+**Windows 10 / 11 x64**　[下载最新正式版](https://github.com/bubuyier520/yierbubu-releases/releases/latest) · [Windows 最新版清单](https://github.com/bubuyier520/yierbubu-releases/blob/main/latest.json) · [手动下载 v138 离线安装程序](https://github.com/bubuyier520/yierbubu-releases/releases/download/v138/YierBubu-Setup-v138-Windows-x64-Offline.exe)
 
 Windows 10/11 x64 **v138** 新增「今天吃什么」、多种键盘布局和收起到托盘，修复了检查更新时可能卡住或退出的问题。[查看全部更新](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v138)。Windows 7 SP1、Mac 和银河麒麟桌面版（amd64、arm64）仍使用 **v136**。
 
@@ -50,7 +50,7 @@ Windows 用户也可以指定安装盘或文件夹，例如
 - **银河麒麟**　查看 `/etc/os-release` 确认使用银河麒麟桌面 DEB 系统，再运行 `dpkg --print-architecture`。返回 amd64 选 YierBubu-v136-Kylin-amd64.deb，返回 arm64 选 YierBubu-v136-Kylin-arm64.deb。其他架构或无法识别时停止安装。
 
 1. 根据目标系统选择发布页，再读取对应的 `tag_name` 和 `assets`。
-   - **Windows 10 / 11 x64**　请运行下方脚本。手动查询时，分别读取 [GitHub 最新版接口](https://api.github.com/repos/bubuyier520/yierbubu-releases/releases/latest)、[Windows 版本清单](https://raw.githubusercontent.com/bubuyier520/yierbubu-releases/main/latest.json) 和[最新发布页](https://github.com/bubuyier520/yierbubu-releases/releases/latest)的跳转目标。每次查询附加新的 `?check=随机值`。若有入口仍显示旧版本，按 `v` 后的数字选择较新的正式版，忽略草稿和预发布版。用该版本的 `tag_name` 替换 `YierBubu-Setup-{tag_name}-Windows-x64-Offline.exe` 里的 `{tag_name}`。仅有跳转目标时，按该标签查询 GitHub 对应发布信息。若同一版本的校验信息冲突，请稍后重试。
+   - **Windows 10 / 11 x64**　请运行下方脚本。手动查询时，分别读取 [GitHub 最新版接口](https://api.github.com/repos/bubuyier520/yierbubu-releases/releases/latest)、[Windows 版本清单](https://github.com/bubuyier520/yierbubu-releases/blob/main/latest.json)（[原始 JSON](https://raw.githubusercontent.com/bubuyier520/yierbubu-releases/main/latest.json)） 和[最新发布页](https://github.com/bubuyier520/yierbubu-releases/releases/latest)的跳转目标。每次查询附加新的 `?check=随机值`。若有入口仍显示旧版本，按 `v` 后的数字选择较新的正式版，忽略草稿和预发布版。用该版本的 `tag_name` 替换 `YierBubu-Setup-{tag_name}-Windows-x64-Offline.exe` 里的 `{tag_name}`。仅有跳转目标时，按该标签查询 GitHub 对应发布信息。若同一版本的校验信息冲突，请稍后重试。
    - **Windows 7 SP1、macOS、银河麒麟 amd64 / arm64**　查询 [v136 发布信息](https://api.github.com/repos/bubuyier520/yierbubu-releases/releases/tags/v136)，使用 [v136 发布页](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v136) 中与系统和架构匹配的安装包。v138 仅提供 Windows 10 / 11 x64 安装包。
 2. Windows 10/11 x64 使用上一步得到的完整文件名，其他系统沿用上表的文件名。精确匹配唯一一个 `state` 为 `uploaded` 的附件，使用它的 `browser_download_url`。版本标题、附件顺序、文件扩展名和校验清单都不能单独用来选包。跳过源码压缩包和校验文件。
 3. 核对下载字节数与 `size`，并将本地 SHA-256 与同一附件 `digest` 中的哈希值比对。Windows 可用 `Get-FileHash`，Mac 可用 `shasum -a 256`，麒麟可用 `sha256sum`。旧版 Windows 缺少 `Get-FileHash` 时可用 `certutil -hashfile "安装包路径" SHA256`。
@@ -121,9 +121,9 @@ Windows 用户也可以指定安装盘或文件夹，例如
     $curlOptions = @('--disable', '--fail', '--silent', '--show-error', '--proto', '=https',
         '--connect-timeout', '12', '--header', 'Cache-Control: no-cache')
 
-    function Read-StableRelease([string]$uri) {
+    function Read-StableRelease([string]$uri, [string]$accept = 'application/vnd.github+json', [int]$timeout = 15) {
         try {
-            $json = curl.exe @curlOptions --no-show-error --max-time 15 --max-filesize 1048576 $uri
+            $json = curl.exe @curlOptions --no-show-error --max-time $timeout --max-filesize 1048576 --header "Accept: $accept" $uri
             if ($LASTEXITCODE -ne 0) { return }
             $r = ($json -join [Environment]::NewLine) | ConvertFrom-Json -ErrorAction Stop
             if ($r -is [pscustomobject] -and $r.tag_name -cmatch '\Av[1-9][0-9]{0,8}\z' -and
@@ -135,7 +135,10 @@ Windows 用户也可以指定安装盘或文件夹，例如
 
     $nonce = [guid]::NewGuid().ToString('N')
     $latest = Read-StableRelease "$api/latest?check=$nonce"
-    $index = Read-StableRelease "https://raw.githubusercontent.com/$repo/main/latest.json?check=$nonce"
+    $index = Read-StableRelease "https://api.github.com/repos/$repo/contents/latest.json?ref=main&check=$nonce" 'application/vnd.github.raw+json' 8
+    if ($index.platform -cne 'windows-x64') {
+        $index = Read-StableRelease "https://raw.githubusercontent.com/$repo/main/latest.json?check=$nonce" 'application/json' 8
+    }
     if ($index.platform -cne 'windows-x64') { $index = $null }
     $page = "https://github.com/$repo/releases"
     $target = curl.exe @curlOptions --no-show-error --max-time 8 --output NUL --write-out '%{redirect_url}' "$page/latest?check=$nonce"
