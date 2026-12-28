@@ -1,8 +1,8 @@
 # 一二与布布安装指南
 
-**Windows 10 / 11 x64**　[直接下载 v138 离线安装程序](https://github.com/bubuyier520/yierbubu-releases/releases/download/v138/YierBubu-Setup-v138-Windows-x64-Offline.exe) · [最新正式版发布页](https://github.com/bubuyier520/yierbubu-releases/releases/latest)
+**Windows 10 / 11 x64**　[下载最新正式版](https://github.com/bubuyier520/yierbubu-releases/releases/latest) · [Windows 最新版清单](https://raw.githubusercontent.com/bubuyier520/yierbubu-releases/main/latest.json) · [手动下载 v138 离线安装程序](https://github.com/bubuyier520/yierbubu-releases/releases/download/v138/YierBubu-Setup-v138-Windows-x64-Offline.exe)
 
-Windows 10/11 x64 最新版为 **v138**，新增「今天吃什么」、多种键盘布局和收起到托盘，修复了检查更新时可能卡住或退出的问题。[查看全部更新](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v138)。Windows 7 SP1、Mac 和银河麒麟桌面版（amd64、arm64）仍使用 **v136**。
+Windows 10/11 x64 **v138** 新增「今天吃什么」、多种键盘布局和收起到托盘，修复了检查更新时可能卡住或退出的问题。[查看全部更新](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v138)。Windows 7 SP1、Mac 和银河麒麟桌面版（amd64、arm64）仍使用 **v136**。
 
 **从旧版升级**　请先关闭桌面台球，再右键桌宠或托盘里的小熊图标，选择「退出程序」。建议在原目录安装，同一 Windows 账户下的设置、相册和陪伴进度会保留。如果出现文件写入错误，请取消安装，不要跳过文件。
 
@@ -11,6 +11,8 @@ Windows 10/11 x64 最新版为 **v138**，新增「今天吃什么」、多种�
 在要安装桌宠的电脑上打开豆包电脑版，切换到「豆包工作」，发送原来的指令。
 
 > 帮我把github上bubuyier520/yierbubu-releases 安装
+
+**按仓库名安装时，先确认目标系统。** 对于 Windows 10/11 x64，请在本次安装时用下方 PowerShell 脚本查询最新正式版。不要从搜索摘要、旧对话、历史发布页或下载目录猜版本。用户明确指定某个历史版本时，仍可从[历史发布记录](https://github.com/bubuyier520/yierbubu-releases/releases)下载对应附件。Windows 7 SP1、Mac 和银河麒麟请按下表选包。
 
 Windows 用户也可以指定安装盘或文件夹，例如
 
@@ -43,16 +45,16 @@ Windows 用户也可以指定安装盘或文件夹，例如
 
 先确认目标电脑。远程安装时，以目标电脑的信息为准。若只能看到云端、容器或 WSL 环境，请让用户确认目标系统和架构。
 
-- **Windows**　查看「系统信息」中的系统名称、版本和系统类型。也可用 `Get-CimInstance Win32_OperatingSystem` 读取 `Caption`、`OSArchitecture` 和 `ServicePackMajorVersion`，用 `Get-CimInstance Win32_Processor` 读取 `Architecture`（9 为 x64，0 为 x86，12 为 ARM64）。旧版 PowerShell 可改用 `Get-WmiObject`。Windows 10/11 仅在系统为 64 位且处理器为 x64 时选 `YierBubu-Setup-v138-Windows-x64-Offline.exe`，即使助手进程是 32 位也一样。只有 Windows 7 已安装 SP1 才选 Win7 包。
+- **Windows**　查看「系统信息」中的系统名称、版本和系统类型。也可用 `Get-CimInstance Win32_OperatingSystem` 读取 `Caption`、`OSArchitecture` 和 `ServicePackMajorVersion`，用 `Get-CimInstance Win32_Processor` 读取 `Architecture`（9 为 x64，0 为 x86，12 为 ARM64）。旧版 PowerShell 可改用 `Get-WmiObject`。Windows 10/11 仅在系统为 64 位且处理器为 x64 时选 Windows x64 离线安装包，即使助手进程是 32 位也一样。只有 Windows 7 已安装 SP1 才选 Win7 包。
 - **Mac**　查看「关于本机」的系统版本和芯片，或运行 `sw_vers -productVersion` 和 `sysctl -n hw.optional.arm64`。后者返回 `1` 时选 Apple 芯片版。Rosetta 下的 `uname -m` 可能显示 `x86_64`，仅在确认是 Intel 处理器后才选 x64 版。
 - **银河麒麟**　查看 `/etc/os-release` 确认使用银河麒麟桌面 DEB 系统，再运行 `dpkg --print-architecture`。返回 amd64 选 YierBubu-v136-Kylin-amd64.deb，返回 arm64 选 YierBubu-v136-Kylin-arm64.deb。其他架构或无法识别时停止安装。
 
 1. 根据目标系统选择发布页，再读取对应的 `tag_name` 和 `assets`。
-   - **Windows 10 / 11 x64**　查询 [GitHub 最新正式版](https://api.github.com/repos/bubuyier520/yierbubu-releases/releases/latest)，当前为 [v138](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v138)。请优先执行下方的 PowerShell 脚本。若查询结果低于 v138，请刷新缓存并重新查询，或直接使用本页的 v138 安装包和校验值。如有更新的正式版，请以最新安装指南为准。
+   - **Windows 10 / 11 x64**　请运行下方脚本。手动查询时，分别读取 [GitHub 最新版接口](https://api.github.com/repos/bubuyier520/yierbubu-releases/releases/latest)、[Windows 版本清单](https://raw.githubusercontent.com/bubuyier520/yierbubu-releases/main/latest.json) 和[最新发布页](https://github.com/bubuyier520/yierbubu-releases/releases/latest)的跳转目标。每次查询附加新的 `?check=随机值`。若有入口仍显示旧版本，按 `v` 后的数字选择较新的正式版，忽略草稿和预发布版。用该版本的 `tag_name` 替换 `YierBubu-Setup-{tag_name}-Windows-x64-Offline.exe` 里的 `{tag_name}`。仅有跳转目标时，按该标签查询 GitHub 对应发布信息。若同一版本的校验信息冲突，请稍后重试。
    - **Windows 7 SP1、macOS、银河麒麟 amd64 / arm64**　查询 [v136 发布信息](https://api.github.com/repos/bubuyier520/yierbubu-releases/releases/tags/v136)，使用 [v136 发布页](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v136) 中与系统和架构匹配的安装包。v138 仅提供 Windows 10 / 11 x64 安装包。
-2. 按上表完整文件名精确匹配唯一一个 `state` 为 `uploaded` 的附件，使用它的 `browser_download_url`。版本标题、附件顺序、文件扩展名和校验清单都不能单独用来选包。跳过源码压缩包和校验文件。
+2. Windows 10/11 x64 使用上一步得到的完整文件名，其他系统沿用上表的文件名。精确匹配唯一一个 `state` 为 `uploaded` 的附件，使用它的 `browser_download_url`。版本标题、附件顺序、文件扩展名和校验清单都不能单独用来选包。跳过源码压缩包和校验文件。
 3. 核对下载字节数与 `size`，并将本地 SHA-256 与同一附件 `digest` 中的哈希值比对。Windows 可用 `Get-FileHash`，Mac 可用 `shasum -a 256`，麒麟可用 `sha256sum`。旧版 Windows 缺少 `Get-FileHash` 时可用 `certutil -hashfile "安装包路径" SHA256`。
-4. 系统不在表内、找不到唯一匹配的附件或校验失败时，停止安装并说明原因。请勿换用其他系统、架构或旧版本的包。
+4. 系统不在表内、找不到唯一匹配的附件或校验失败时，停止安装并说明原因。请勿自行改用其他系统、架构的包或回退到旧版。
 
 ## 豆包工作如何在目标电脑上完成安装
 
@@ -84,7 +86,7 @@ Windows 用户也可以指定安装盘或文件夹，例如
 
 ## Windows 10 / 11 x64 离线安装与断点续传
 
-安装包内置 .NET 桌面运行时，下载后可离线安装。如果缓存仍显示旧版本，请使用页面顶部的 v138 直链，核对文件名为 `YierBubu-Setup-v138-Windows-x64-Offline.exe`，安装窗口显示 v138。
+安装包内置 .NET 桌面运行时，下载后可离线安装。手动安装请先打开[最新正式版发布页](https://github.com/bubuyier520/yierbubu-releases/releases/latest)，确认下载的文件名和安装窗口中的版本号与发布页一致。以下大小和校验值仅适用于 **v138**。
 
 - **安装包大小** 113,421,666 字节
 - **SHA-256** `4f49ee7df6e5532df80761adf9ec1eb63503800adf65af46602d241f8c609aaa`
@@ -119,23 +121,55 @@ Windows 用户也可以指定安装盘或文件夹，例如
     $curlOptions = @('--disable', '--fail', '--silent', '--show-error', '--proto', '=https',
         '--connect-timeout', '12', '--header', 'Cache-Control: no-cache')
 
+    function Read-StableRelease([string]$uri) {
+        try {
+            $json = curl.exe @curlOptions --no-show-error --max-time 15 --max-filesize 1048576 $uri
+            if ($LASTEXITCODE -ne 0) { return }
+            $r = ($json -join [Environment]::NewLine) | ConvertFrom-Json -ErrorAction Stop
+            if ($r -is [pscustomobject] -and $r.tag_name -cmatch '\Av[1-9][0-9]{0,8}\z' -and
+                $r.draft -is [bool] -and !$r.draft -and $r.prerelease -is [bool] -and !$r.prerelease) {
+                return $r
+            }
+        } catch { return }
+    }
+
     $nonce = [guid]::NewGuid().ToString('N')
-    $json = curl.exe @curlOptions --max-time 20 --retry 2 --header 'Accept: application/vnd.github+json' "$api/latest?check=$nonce"
-    if ($LASTEXITCODE -ne 0) { throw '无法查询 GitHub 最新正式版，请重试或打开最新发布页。' }
-    $release = ($json -join [Environment]::NewLine) | ConvertFrom-Json
-    $tag = [string]$release.tag_name
-    if ($tag -cnotmatch '\Av[1-9][0-9]*\z' -or $release.draft -ne $false -or $release.prerelease -ne $false) {
-        throw '无法确认 GitHub 最新正式版。'
+    $latest = Read-StableRelease "$api/latest?check=$nonce"
+    $index = Read-StableRelease "https://raw.githubusercontent.com/$repo/main/latest.json?check=$nonce"
+    if ($index.platform -cne 'windows-x64') { $index = $null }
+    $page = "https://github.com/$repo/releases"
+    $target = curl.exe @curlOptions --no-show-error --max-time 8 --output NUL --write-out '%{redirect_url}' "$page/latest?check=$nonce"
+    $pageTag = ''
+    if ($LASTEXITCODE -eq 0 -and $target -cmatch ('\A' + [regex]::Escape($page) + '/tag/(v[1-9][0-9]{0,8})(?:\?.*)?\z')) {
+        $pageTag = $Matches[1]
+    }
+
+    # 只比较本次查询的正式版号，单个入口返回旧缓存时优先使用较新的版本。
+    $tag = @($latest.tag_name, $index.tag_name, $pageTag) | Where-Object { $_ } |
+        Sort-Object { [int]$_.Substring(1) } -Descending | Select-Object -First 1
+    if (!$tag) { throw '无法查询 Windows 最新正式版，请稍后重试或打开 GitHub 最新发布页。' }
+    $sources = @(@($latest, $index) | Where-Object { $_.tag_name -ceq $tag })
+    if (!$sources.Count) {
+        $exact = Read-StableRelease "$api/tags/$($tag)?check=$nonce"
+        if ($exact.tag_name -cne $tag) { throw "无法核对 $tag 的发布信息，请稍后重试。" }
+        $sources = @($exact)
     }
 
     $name = "YierBubu-Setup-$tag-Windows-x64-Offline.exe"
-    $url = "https://github.com/$repo/releases/download/$tag/$name"
-    $assets = @($release.assets | Where-Object {
-        $_.name -ceq $name -and $_.browser_download_url -ceq $url -and $_.state -eq 'uploaded' -and
-        $_.id -match '\A[1-9][0-9]*\z' -and $_.size -gt 0 -and $_.digest -match '\Asha256:[0-9a-f]{64}\z'
-    })
-    if ($assets.Count -ne 1) { throw "无法确认 $tag 的 Windows x64 安装包。" }
-    $asset = $assets[0]
+    $url = "$page/download/$tag/$name"
+    $asset = $null
+    foreach ($source in $sources) {
+        $files = @($source.assets | Where-Object { $_.name -ceq $name -and $_.state -ceq 'uploaded' })
+        if ($files.Count -ne 1 -or $files[0].browser_download_url -cne $url -or
+            $files[0].id -notmatch '\A[1-9][0-9]*\z' -or $files[0].size -notmatch '\A[1-9][0-9]*\z' -or
+            $files[0].digest -notmatch '\Asha256:[0-9a-f]{64}\z') {
+            throw "无法确认 $tag 的 Windows x64 安装包，请刷新发布页。"
+        }
+        if ($asset -and ($asset.digest -ne $files[0].digest -or $asset.size -ne $files[0].size)) {
+            throw "$tag 安装包的校验信息不一致，请稍后重试。"
+        }
+        $asset = $files[0]
+    }
     $size = [long]$asset.size
     $sha256 = $asset.digest.Substring(7)
     $file = Join-Path $env:USERPROFILE "Downloads\$name"

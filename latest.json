@@ -1,0 +1,17 @@
+{
+  "platform": "windows-x64",
+  "tag_name": "v138",
+  "draft": false,
+  "prerelease": false,
+  "latest_url": "https://github.com/bubuyier520/yierbubu-releases/releases/latest",
+  "assets": [
+    {
+      "name": "YierBubu-Setup-v138-Windows-x64-Offline.exe",
+      "browser_download_url": "https://github.com/bubuyier520/yierbubu-releases/releases/download/v138/YierBubu-Setup-v138-Windows-x64-Offline.exe",
+      "size": 113421666,
+      "digest": "sha256:4f49ee7df6e5532df80761adf9ec1eb63503800adf65af46602d241f8c609aaa",
+      "id": 955542780,
+      "state": "uploaded"
+    }
+  ]
+}
