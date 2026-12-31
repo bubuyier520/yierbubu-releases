@@ -1,8 +1,8 @@
 # 一二与布布安装指南
 
-**Windows 10 / 11 x64**　[下载最新正式版](https://github.com/bubuyier520/yierbubu-releases/releases/latest) · [Windows 最新版清单](https://github.com/bubuyier520/yierbubu-releases/blob/main/latest.json) · [手动下载 v138 离线安装程序](https://github.com/bubuyier520/yierbubu-releases/releases/download/v138/YierBubu-Setup-v138-Windows-x64-Offline.exe)
+**Windows 10 / 11 x64**　[下载最新正式版](https://github.com/bubuyier520/yierbubu-releases/releases/latest) · [Windows 最新版清单](https://github.com/bubuyier520/yierbubu-releases/blob/main/latest.json) · [手动下载 v139 离线安装程序](https://github.com/bubuyier520/yierbubu-releases/releases/download/v139/YierBubu-Setup-v139-Windows-x64-Offline.exe)
 
-Windows 10/11 x64 **v138** 新增「今天吃什么」、多种键盘布局和收起到托盘，修复了检查更新时可能卡住或退出的问题。[查看全部更新](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v138)。Windows 7 SP1、Mac 和银河麒麟桌面版（amd64、arm64）仍使用 **v136**。
+Windows 10/11 x64 **v139** 新增「我们的纪念日」、桌面荡秋千、偷偷掀开桌面、屏幕擦玻璃及「喜气羊羊」装扮，丰富了久坐提醒和互动音效。[查看全部更新](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v139)。Windows 7 SP1、Mac 和银河麒麟桌面版（amd64、arm64）仍使用 **v136**。
 
 **从旧版升级**　请先关闭桌面台球，再右键桌宠或托盘里的小熊图标，选择「退出程序」。建议在原目录安装，同一 Windows 账户下的设置、相册和陪伴进度会保留。如果出现文件写入错误，请取消安装，不要跳过文件。
 
@@ -32,7 +32,7 @@ Windows 用户也可以指定安装盘或文件夹，例如
 
 | 目标系统 | 处理器或系统架构 | 官方安装包 | 安装方法 |
 | --- | --- | --- | --- |
-| Windows 10 / 11 | 64 位 x64（Intel 或 AMD） | [YierBubu-Setup-v138-Windows-x64-Offline.exe](https://github.com/bubuyier520/yierbubu-releases/releases/download/v138/YierBubu-Setup-v138-Windows-x64-Offline.exe) | 可选安装目录，升级默认沿用原目录 |
+| Windows 10 / 11 | 64 位 x64（Intel 或 AMD） | [YierBubu-Setup-v139-Windows-x64-Offline.exe](https://github.com/bubuyier520/yierbubu-releases/releases/download/v139/YierBubu-Setup-v139-Windows-x64-Offline.exe) | 可选安装目录，升级默认沿用原目录 |
 | Windows 7 SP1 | 32 位 x86 或 64 位 x64 | [YierBubu-v136-Win7-SP1-Setup.exe](https://github.com/bubuyier520/yierbubu-releases/releases/download/v136/YierBubu-v136-Win7-SP1-Setup.exe) | 双击安装，程序自动选择位数 |
 | macOS 12 及以上 | Apple 芯片（M 系列） | [YierBubu-v136-macOS-arm64.dmg](https://github.com/bubuyier520/yierbubu-releases/releases/download/v136/YierBubu-v136-macOS-arm64.dmg) | 打开 DMG，将应用拖入「应用程序」 |
 | macOS 12 及以上 | Intel 处理器 | [YierBubu-v136-macOS-x64.dmg](https://github.com/bubuyier520/yierbubu-releases/releases/download/v136/YierBubu-v136-macOS-x64.dmg) | 打开 DMG，将应用拖入「应用程序」 |
@@ -51,7 +51,7 @@ Windows 用户也可以指定安装盘或文件夹，例如
 
 1. 根据目标系统选择发布页，再读取对应的 `tag_name` 和 `assets`。
    - **Windows 10 / 11 x64**　请运行下方脚本。手动查询时，分别读取 [GitHub 最新版接口](https://api.github.com/repos/bubuyier520/yierbubu-releases/releases/latest)、[Windows 版本清单](https://github.com/bubuyier520/yierbubu-releases/blob/main/latest.json)（[原始 JSON](https://raw.githubusercontent.com/bubuyier520/yierbubu-releases/main/latest.json)） 和[最新发布页](https://github.com/bubuyier520/yierbubu-releases/releases/latest)的跳转目标。每次查询附加新的 `?check=随机值`。若有入口仍显示旧版本，按 `v` 后的数字选择较新的正式版，忽略草稿和预发布版。用该版本的 `tag_name` 替换 `YierBubu-Setup-{tag_name}-Windows-x64-Offline.exe` 里的 `{tag_name}`。仅有跳转目标时，按该标签查询 GitHub 对应发布信息。若同一版本的校验信息冲突，请稍后重试。
-   - **Windows 7 SP1、macOS、银河麒麟 amd64 / arm64**　查询 [v136 发布信息](https://api.github.com/repos/bubuyier520/yierbubu-releases/releases/tags/v136)，使用 [v136 发布页](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v136) 中与系统和架构匹配的安装包。v138 仅提供 Windows 10 / 11 x64 安装包。
+   - **Windows 7 SP1、macOS、银河麒麟 amd64 / arm64**　查询 [v136 发布信息](https://api.github.com/repos/bubuyier520/yierbubu-releases/releases/tags/v136)，使用 [v136 发布页](https://github.com/bubuyier520/yierbubu-releases/releases/tag/v136) 中与系统和架构匹配的安装包。v139 仅提供 Windows 10 / 11 x64 安装包。
 2. Windows 10/11 x64 使用上一步得到的完整文件名，其他系统沿用上表的文件名。精确匹配唯一一个 `state` 为 `uploaded` 的附件，使用它的 `browser_download_url`。版本标题、附件顺序、文件扩展名和校验清单都不能单独用来选包。跳过源码压缩包和校验文件。
 3. 核对下载字节数与 `size`，并将本地 SHA-256 与同一附件 `digest` 中的哈希值比对。Windows 可用 `Get-FileHash`，Mac 可用 `shasum -a 256`，麒麟可用 `sha256sum`。旧版 Windows 缺少 `Get-FileHash` 时可用 `certutil -hashfile "安装包路径" SHA256`。
 4. 系统不在表内、找不到唯一匹配的附件或校验失败时，停止安装并说明原因。请勿自行改用其他系统、架构的包或回退到旧版。
@@ -86,10 +86,10 @@ Windows 用户也可以指定安装盘或文件夹，例如
 
 ## Windows 10 / 11 x64 离线安装与断点续传
 
-安装包内置 .NET 桌面运行时，下载后可离线安装。手动安装请先打开[最新正式版发布页](https://github.com/bubuyier520/yierbubu-releases/releases/latest)，确认下载的文件名和安装窗口中的版本号与发布页一致。以下大小和校验值仅适用于 **v138**。
+安装包内置 .NET 桌面运行时，下载后可离线安装。手动安装请先打开[最新正式版发布页](https://github.com/bubuyier520/yierbubu-releases/releases/latest)，确认下载的文件名和安装窗口中的版本号与发布页一致。以下大小和校验值仅适用于 **v139**。
 
-- **安装包大小** 113,421,666 字节
-- **SHA-256** `4f49ee7df6e5532df80761adf9ec1eb63503800adf65af46602d241f8c609aaa`
+- **安装包大小** 110,136,048 字节
+- **SHA-256** `06a6a1ba24cbe5d49cd3b9f99eb0cb741ead898a1dce177755448b9319a8f579`
 
 **桌面台球按需启用**　安装桌宠时不会自动安装微软 VC++ 运行库。原目录升级时，若系统运行库偏旧，完整且通过校验的旧球桌仍可使用。若「放松一下」旁显示「台球待启用」，点击并确认后才会从微软官网下载约 18 MB 的运行库。按提示安装后重新打开右键菜单即可。取消只会暂时停用台球，其他功能照常使用。
 
