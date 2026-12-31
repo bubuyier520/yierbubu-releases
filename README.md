@@ -175,7 +175,9 @@ Windows 用户也可以指定安装盘或文件夹，例如
     }
     $size = [long]$asset.size
     $sha256 = $asset.digest.Substring(7)
-    $file = Join-Path $env:USERPROFILE "Downloads\$name"
+    $downloads = Join-Path $env:USERPROFILE 'Downloads'
+    [void][IO.Directory]::CreateDirectory($downloads)
+    $file = Join-Path $downloads $name
     $partial = "$file.part"
 
     Write-Host "正在获取最新正式版 $tag"
@@ -197,7 +199,7 @@ Windows 用户也可以指定安装盘或文件夹，例如
                     $downloadUrl = $cdn.AbsoluteUri
                 }
             }
-            curl.exe @curlOptions --location --proto-redir '=https' --continue-at - --speed-limit 1024 --speed-time 35 --max-filesize $size --create-dirs --output $partial $downloadUrl
+            curl.exe @curlOptions --location --proto-redir '=https' --continue-at - --speed-limit 1024 --speed-time 35 --max-filesize $size --output $partial $downloadUrl
             if ($LASTEXITCODE -eq 33 -and (Test-Path -LiteralPath $partial -PathType Leaf)) {
                 Remove-Item -LiteralPath $partial
             }
